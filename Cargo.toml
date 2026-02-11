@@ -60,6 +60,7 @@ tracing = [ "dep:tracing" ]
 
 fetch-models = [ "std", "dep:ureq", "dep:sha2" ]
 download-binaries = [ "ort-sys/download-binaries" ]
+download-onnxruntime = [ "ort-sys/download-onnxruntime" ]
 load-dynamic = [ "std", "libloading", "ort-sys/load-dynamic" ]
 copy-dylibs = [ "ort-sys/copy-dylibs" ]
 

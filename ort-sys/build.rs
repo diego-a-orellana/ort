@@ -4,6 +4,9 @@ use std::{
 	process::Command
 };
 
+#[cfg(all(feature = "download-binaries", feature = "download-onnxruntime"))]
+compile_error!("feature \"download-binaries\" and feature \"download-onnxruntime\" cannot be enabled at the same time!");
+
 #[allow(unused)]
 const ONNXRUNTIME_VERSION: &str = "1.22.0";
 
@@ -672,6 +675,9 @@ fn main() {
 		// providing said backend will have its own linking logic, so no need to do anything.
 		return;
 	}
+
+	#[cfg(feature = "download-onnxruntime")]
+	let _ = ignition::environment_variables("onnxruntime", None);
 
 	if cfg!(feature = "load-dynamic") {
 		if !try_setup_with_pkg_config() {
