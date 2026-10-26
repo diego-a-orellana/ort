@@ -677,7 +677,7 @@ fn main() {
 	}
 
 	#[cfg(feature = "download-onnxruntime")]
-	let _ = ignition::environment_variables("onnxruntime", None);
+	let _ = ignition::ONNXRuntime::environment_variables().expect("failed to set environment variables");
 
 	if cfg!(feature = "load-dynamic") {
 		if !try_setup_with_pkg_config() {
